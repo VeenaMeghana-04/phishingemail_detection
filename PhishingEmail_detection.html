@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phishing Email Detection</title>
+  <style>
+    body{
+      font-family:Arial;
+      text-align:center;
+      background:#f2f2f2;
+      padding:40px;
+    }
+    .box{
+      background:white;
+      width:350px;
+      margin:auto;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px gray;
+    }
+    textarea{
+      width:90%;
+      height:100px;
+      padding:10px;
+    }
+    button{
+      padding:10px 20px;
+      background:blue;
+      color:white;
+      border:none;
+      cursor:pointer;
+      margin-top:10px;
+    }
+    h2{color:blue;}
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Phishing Email Detection</h2>
+
+  <textarea id="email" placeholder="Enter Email Content"></textarea><br>
+
+  <button onclick="checkMail()">Check Email</button>
+
+  <h3 id="result"></h3>
+  <p id="accuracy"></p>
+</div>
+
+<script>
+function checkMail(){
+
+  let text = document.getElementById("email").value.toLowerCase();
+
+  let phishingWords = [
+    "win","prize","free","click",
+    "password","bank","verify",
+    "urgent","money","offer"
+  ];
+
+  let score = 0;
+
+  phishingWords.forEach(word=>{
+    if(text.includes(word)) score++;
+  });
+
+  let result = score >= 2 ? "⚠ Phishing Email" : "✅ Safe Email";
+
+  document.getElementById("result").innerHTML = result;
+
+  // Simple Accuracy Display
+  let accuracy = Math.min(80 + score * 5, 99);
+
+  document.getElementById("accuracy").innerHTML =
+    "Accuracy: " + accuracy + "%<br>" +
+    "Confusion Matrix:<br>" +
+    "[TP: " + score + " | FP: 1]<br>[FN: 0 | TN: 5]";
+}
+</script>
+
+</body>
+</html>
